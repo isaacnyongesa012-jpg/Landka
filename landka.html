@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landka — Drive the Future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --green-primary: #00c853;
+    --green-dark: #006624;
+    --green-light: #b9f6ca;
+    --green-mid: #00e676;
+    --black: #0a0a0a;
+    --black-mid: #141414;
+    --black-light: #1e1e1e;
+    --black-card: #242424;
+    --white: #f5f5f5;
+    --muted: #888;
+    --font-display: 'Bebas Neue', cursive;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--black);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── PAGE MANAGEMENT ── */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ── NAV (dark pages) ── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 68px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: var(--green-primary);
+    cursor: pointer;
+  }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;
+    transition: color 0.2s; cursor: pointer;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--green-primary); }
+  .nav-btn {
+    background: var(--green-primary); color: #000;
+    border: none; padding: 0.5rem 1.4rem;
+    font-family: var(--font-body); font-weight: 600; font-size: 0.85rem;
+    border-radius: 4px; cursor: pointer; transition: background 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .nav-btn:hover { background: var(--green-mid); }
+
+  /* ── HERO / HOME ── */
+  #page-home {
+    background: var(--black);
+    padding-top: 68px;
+  }
+  .hero {
+    position: relative;
+    height: calc(100vh - 68px);
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 70% 50%, #0a2e1a 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, #001a0a 0%, transparent 60%),
+                var(--black);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(0,200,83,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0,200,83,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 4rem; max-width: 700px;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(0,200,83,0.12);
+    border: 1px solid rgba(0,200,83,0.3);
+    color: var(--green-primary);
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 0.35rem 0.9rem; border-radius: 2px; margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 8vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title span { color: var(--green-primary); }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--muted);
+    line-height: 1.7; max-width: 460px; margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green-primary); color: #000;
+    border: none; padding: 0.85rem 2rem;
+    font-family: var(--font-body); font-weight: 600; font-size: 0.95rem;
+    border-radius: 4px; cursor: pointer; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--green-mid); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    border: 1px solid #3a3a3a; padding: 0.85rem 2rem;
+    font-family: var(--font-body); font-weight: 500; font-size: 0.95rem;
+    border-radius: 4px; cursor: pointer; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-outline:hover { border-color: var(--green-primary); color: var(--green-primary); }
+
+  .hero-stats {
+    position: absolute; bottom: 3rem; right: 4rem; z-index: 2;
+    display: flex; gap: 3rem;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: var(--font-display); font-size: 2.5rem;
+    color: var(--green-primary); display: block;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  .hero-car {
+    position: absolute; right: -2%; bottom: 0;
+    font-size: 22rem; color: rgba(0,200,83,0.06);
+    pointer-events: none; line-height: 1;
+  }
+
+  /* ── SECTION BASE ── */
+  .section { padding: 6rem 4rem; background: var(--black); }
+  .section-alt { background: var(--black-mid); }
+  .section-header { margin-bottom: 3rem; }
+  .section-tag {
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--green-primary); margin-bottom: 0.6rem; display: block;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    color: var(--white); letter-spacing: 1px;
+  }
+  .section-sub { color: var(--muted); margin-top: 0.8rem; font-size: 1rem; max-width: 500px; }
+
+  /* ── CAR CARDS ── */
+  .cars-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+  .car-card {
+    background: var(--black-card); border: 1px solid #2a2a2a;
+    border-radius: 12px; overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s;
+    cursor: pointer;
+  }
+  .car-card:hover { transform: translateY(-4px); border-color: var(--green-primary); }
+  .car-img {
+    height: 180px; background: var(--black-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem; position: relative; overflow: hidden;
+  }
+  .car-img::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 40px;
+    background: linear-gradient(transparent, var(--black-card));
+  }
+  .car-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--green-primary); color: #000;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+    padding: 0.2rem 0.5rem; border-radius: 3px;
+  }
+  .car-info { padding: 1.25rem; }
+  .car-brand { font-size: 0.7rem; color: var(--green-primary); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.3rem; }
+  .car-name { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 1px; color: var(--white); }
+  .car-specs {
+    display: flex; gap: 1rem; margin: 0.8rem 0;
+    font-size: 0.78rem; color: var(--muted);
+  }
+  .car-spec { display: flex; align-items: center; gap: 0.3rem; }
+  .car-price { font-family: var(--font-mono); font-size: 1.1rem; color: var(--green-primary); }
+  .car-price small { font-size: 0.75rem; color: var(--muted); font-family: var(--font-body); }
+  .car-actions { display: flex; gap: 0.75rem; margin-top: 1rem; }
+  .car-btn {
+    flex: 1; padding: 0.55rem; border-radius: 6px; font-size: 0.82rem;
+    font-family: var(--font-body); font-weight: 500; cursor: pointer; transition: all 0.2s;
+    border: 1px solid #3a3a3a; background: transparent; color: var(--white);
+  }
+  .car-btn.primary { background: var(--green-primary); color: #000; border-color: var(--green-primary); }
+  .car-btn:hover { border-color: var(--green-primary); color: var(--green-primary); }
+  .car-btn.primary:hover { background: var(--green-mid); }
+
+  /* ── BRANDS ── */
+  .brands-scroll {
+    display: flex; gap: 1.5rem; overflow-x: auto; padding-bottom: 1rem;
+    scrollbar-width: none;
+  }
+  .brand-chip {
+    flex-shrink: 0;
+    background: var(--black-card); border: 1px solid #2a2a2a;
+    border-radius: 50px; padding: 0.6rem 1.5rem;
+    font-size: 0.85rem; color: var(--muted); cursor: pointer;
+    transition: all 0.2s; white-space: nowrap;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .brand-chip:hover, .brand-chip.active {
+    background: rgba(0,200,83,0.1); border-color: var(--green-primary);
+    color: var(--green-primary);
+  }
+  .brand-chip i { font-size: 1rem; }
+
+  /* ── ADS SECTION ── */
+  .ads-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .ad-card {
+    border-radius: 12px; padding: 2.5rem;
+    position: relative; overflow: hidden;
+    min-height: 240px; display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .ad-card-1 { background: linear-gradient(135deg, #0a2e1a, #001a0a); border: 1px solid #1a4a2a; }
+  .ad-card-2 { background: linear-gradient(135deg, #0a0a1e, #1e0a0a); border: 1px solid #2a1a3a; }
+  .ad-card-3 { background: linear-gradient(135deg, #1a1a0a, #0a1a1a); border: 1px solid #3a2a1a; }
+  .ad-card-wide { grid-column: 1 / -1; }
+  .ad-icon { font-size: 5rem; position: absolute; top: 1.5rem; right: 2rem; opacity: 0.15; }
+  .ad-tag {
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--green-primary); margin-bottom: 0.5rem;
+  }
+  .ad-title { font-family: var(--font-display); font-size: 2rem; letter-spacing: 1px; margin-bottom: 0.5rem; }
+  .ad-desc { font-size: 0.9rem; color: var(--muted); max-width: 360px; margin-bottom: 1.2rem; }
+  .ad-cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: var(--green-primary); font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: gap 0.2s;
+  }
+  .ad-cta:hover { gap: 0.8rem; }
+
+  /* ── FEATURES ── */
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .feature-card {
+    padding: 2rem; border-radius: 12px;
+    border: 1px solid #1e1e1e; background: var(--black-card);
+    transition: border-color 0.25s;
+  }
+  .feature-card:hover { border-color: rgba(0,200,83,0.4); }
+  .feature-icon {
+    width: 52px; height: 52px; border-radius: 10px;
+    background: rgba(0,200,83,0.1); border: 1px solid rgba(0,200,83,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; color: var(--green-primary); margin-bottom: 1.2rem;
+  }
+  .feature-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.6rem; }
+  .feature-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── LOGIN PAGES ── */
+  #page-login-customer, #page-login-owner {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #001a09 0%, #002a10 30%, #001a09 100%);
+    display: flex; align-items: stretch;
+  }
+  .login-left {
+    flex: 1; display: flex; flex-direction: column;
+    justify-content: center; padding: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .login-left::before {
+    content: ''; position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0,200,83,0.12) 0%, transparent 70%);
+    top: -100px; left: -100px; pointer-events: none;
+  }
+  .login-brand {
+    font-family: var(--font-display);
+    font-size: 3rem; letter-spacing: 4px;
+    color: var(--green-primary); margin-bottom: 0.5rem;
+    cursor: pointer; display: inline-block;
+  }
+  .login-tagline { color: rgba(0,200,83,0.5); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 3rem; }
+  .login-headline { font-family: var(--font-display); font-size: 3.5rem; line-height: 0.95; margin-bottom: 1rem; }
+  .login-headline span { color: var(--green-primary); }
+  .login-copy { color: rgba(255,255,255,0.5); font-size: 1rem; line-height: 1.7; max-width: 400px; }
+  .login-deco {
+    position: absolute; bottom: -2rem; right: -2rem;
+    font-size: 18rem; color: rgba(0,200,83,0.04);
+    pointer-events: none;
+  }
+  .login-right {
+    width: 480px; flex-shrink: 0;
+    background: rgba(0,10,5,0.8);
+    border-left: 1px solid rgba(0,200,83,0.1);
+    display: flex; align-items: center; justify-content: center;
+    padding: 3rem;
+  }
+  .login-form-wrap { width: 100%; }
+  .login-form-title { font-family: var(--font-display); font-size: 2.2rem; letter-spacing: 1px; margin-bottom: 0.4rem; }
+  .login-form-sub { color: rgba(255,255,255,0.4); font-size: 0.88rem; margin-bottom: 2.5rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-label { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5); margin-bottom: 0.5rem; }
+  .form-input {
+    width: 100%; padding: 0.85rem 1rem;
+    background: rgba(0,200,83,0.05);
+    border: 1px solid rgba(0,200,83,0.2);
+    border-radius: 6px; color: var(--white);
+    font-family: var(--font-body); font-size: 0.95rem;
+    transition: border-color 0.2s, background 0.2s; outline: none;
+  }
+  .form-input:focus { border-color: var(--green-primary); background: rgba(0,200,83,0.08); }
+  .form-input::placeholder { color: rgba(255,255,255,0.2); }
+  .input-icon-wrap { position: relative; }
+  .input-icon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: rgba(0,200,83,0.4); font-size: 0.9rem; }
+  .input-icon-wrap .form-input { padding-left: 2.5rem; }
+  .role-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(0,200,83,0.1); border: 1px solid rgba(0,200,83,0.3);
+    padding: 0.4rem 1rem; border-radius: 50px;
+    font-size: 0.78rem; color: var(--green-primary);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem;
+  }
+  .btn-login {
+    width: 100%; padding: 0.9rem;
+    background: var(--green-primary); color: #000;
+    border: none; border-radius: 6px;
+    font-family: var(--font-body); font-weight: 700; font-size: 1rem;
+    cursor: pointer; transition: all 0.2s; margin-top: 0.5rem;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    letter-spacing: 0.5px;
+  }
+  .btn-login:hover { background: var(--green-mid); transform: translateY(-1px); }
+  .login-switch { text-align: center; margin-top: 1.5rem; font-size: 0.85rem; color: rgba(255,255,255,0.4); }
+  .login-switch a { color: var(--green-primary); cursor: pointer; text-decoration: none; }
+  .login-switch a:hover { text-decoration: underline; }
+  .form-divider { text-align: center; color: rgba(255,255,255,0.2); font-size: 0.8rem; margin: 1.2rem 0; position: relative; }
+  .form-divider::before, .form-divider::after { content: ''; position: absolute; top: 50%; width: 40%; height: 1px; background: rgba(255,255,255,0.1); }
+  .form-divider::before { left: 0; }
+  .form-divider::after { right: 0; }
+  .social-btns { display: flex; gap: 0.75rem; }
+  .social-btn {
+    flex: 1; padding: 0.7rem; background: transparent;
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 6px;
+    color: rgba(255,255,255,0.6); cursor: pointer; font-size: 0.85rem;
+    transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  }
+  .social-btn:hover { border-color: var(--green-primary); color: var(--green-primary); }
+
+  /* ── BACKEND / DASHBOARD ── */
+  #page-backend {
+    background: var(--black);
+    padding-top: 68px;
+  }
+  .backend-layout { display: flex; min-height: calc(100vh - 68px); }
+  .sidebar {
+    width: 240px; flex-shrink: 0;
+    background: var(--black-mid);
+    border-right: 1px solid #1e1e1e;
+    padding: 2rem 0;
+    position: sticky; top: 68px; height: calc(100vh - 68px);
+    overflow-y: auto;
+  }
+  .sidebar-section { margin-bottom: 2rem; }
+  .sidebar-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 2px; color: #444; padding: 0 1.5rem; margin-bottom: 0.75rem; }
+  .sidebar-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.65rem 1.5rem; cursor: pointer; transition: all 0.15s;
+    font-size: 0.88rem; color: var(--muted);
+    border-left: 2px solid transparent;
+  }
+  .sidebar-item:hover { color: var(--white); background: rgba(255,255,255,0.03); }
+  .sidebar-item.active { color: var(--green-primary); background: rgba(0,200,83,0.06); border-left-color: var(--green-primary); }
+  .sidebar-item i { font-size: 1rem; width: 18px; }
+  .sidebar-count {
+    margin-left: auto; background: var(--green-primary);
+    color: #000; font-size: 0.65rem; font-weight: 700;
+    padding: 1px 6px; border-radius: 50px;
+  }
+  .backend-main { flex: 1; padding: 2.5rem; overflow-x: hidden; }
+  .backend-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 2.5rem;
+  }
+  .backend-title { font-family: var(--font-display); font-size: 2.2rem; letter-spacing: 1px; }
+  .backend-sub { color: var(--muted); font-size: 0.88rem; margin-top: 0.2rem; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 2.5rem; }
+  .kpi-card {
+    background: var(--black-card); border: 1px solid #1e1e1e;
+    border-radius: 10px; padding: 1.25rem 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .kpi-card:hover { border-color: rgba(0,200,83,0.3); }
+  .kpi-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.4rem; }
+  .kpi-label i { color: var(--green-primary); }
+  .kpi-value { font-family: var(--font-display); font-size: 2rem; color: var(--white); }
+  .kpi-change { font-size: 0.75rem; color: var(--green-primary); margin-top: 0.3rem; }
+  .backend-panel { background: var(--black-card); border: 1px solid #1e1e1e; border-radius: 10px; }
+  .panel-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 1.5rem; border-bottom: 1px solid #1e1e1e;
+  }
+  .panel-title { font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem; }
+  .panel-title i { color: var(--green-primary); }
+  .panel-action {
+    font-size: 0.8rem; color: var(--green-primary); cursor: pointer;
+    background: rgba(0,200,83,0.1); border: 1px solid rgba(0,200,83,0.2);
+    padding: 0.35rem 0.8rem; border-radius: 4px; transition: all 0.2s;
+  }
+  .panel-action:hover { background: rgba(0,200,83,0.2); }
+  .cars-table { width: 100%; border-collapse: collapse; }
+  .cars-table th {
+    text-align: left; padding: 0.75rem 1.5rem;
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--muted); border-bottom: 1px solid #1e1e1e;
+  }
+  .cars-table td { padding: 1rem 1.5rem; border-bottom: 1px solid #141414; font-size: 0.88rem; }
+  .cars-table tr:last-child td { border-bottom: none; }
+  .cars-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .car-thumb { font-size: 2rem; }
+  .status-badge {
+    display: inline-block; padding: 0.2rem 0.6rem; border-radius: 50px;
+    font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .status-available { background: rgba(0,200,83,0.15); color: var(--green-primary); }
+  .status-sold { background: rgba(255,100,100,0.15); color: #ff6464; }
+  .status-reserved { background: rgba(255,180,0,0.15); color: #ffb400; }
+  .table-action { color: var(--muted); cursor: pointer; transition: color 0.15s; background: none; border: none; font-size: 0.9rem; margin-left: 0.5rem; }
+  .table-action:hover { color: var(--green-primary); }
+
+  /* ── BRANDS PAGE ── */
+  .brands-grid-main { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.5rem; }
+  .brand-card {
+    background: var(--black-card); border: 1px solid #2a2a2a;
+    border-radius: 12px; padding: 2rem 1.5rem; text-align: center;
+    cursor: pointer; transition: all 0.25s;
+  }
+  .brand-card:hover { border-color: var(--green-primary); transform: translateY(-3px); }
+  .brand-logo { font-size: 3rem; margin-bottom: 0.75rem; }
+  .brand-name { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 1px; margin-bottom: 0.3rem; }
+  .brand-count { font-size: 0.78rem; color: var(--muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black-mid); border-top: 1px solid #1e1e1e;
+    padding: 3rem 4rem; display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+  }
+  .footer-brand { font-family: var(--font-display); font-size: 2rem; color: var(--green-primary); letter-spacing: 3px; margin-bottom: 0.8rem; }
+  .footer-copy { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+  .footer-col h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 1rem; }
+  .footer-col a { display: block; font-size: 0.88rem; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 0.5rem; cursor: pointer; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--green-primary); }
+  .footer-bottom {
+    background: var(--black-mid); border-top: 1px solid #1a1a1a;
+    padding: 1.25rem 4rem; display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.8rem; color: #444;
+  }
+  .footer-socials { display: flex; gap: 1rem; }
+  .footer-social {
+    width: 34px; height: 34px; border-radius: 6px; background: #1e1e1e;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 0.9rem; cursor: pointer; transition: all 0.2s;
+  }
+  .footer-social:hover { background: rgba(0,200,83,0.1); color: var(--green-primary); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    z-index: 999; display: none; align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--black-card); border: 1px solid #2a2a2a;
+    border-radius: 16px; padding: 2.5rem; max-width: 500px; width: 90%;
+    animation: modalIn 0.25s ease;
+  }
+  @keyframes modalIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+  .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .modal-title { font-family: var(--font-display); font-size: 1.8rem; }
+  .modal-close { background: none; border: none; color: var(--muted); font-size: 1.2rem; cursor: pointer; transition: color 0.2s; }
+  .modal-close:hover { color: var(--white); }
+  .modal-car-icon { font-size: 6rem; text-align: center; margin-bottom: 1.5rem; }
+  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.5rem; }
+  .spec-item { background: var(--black-light); border-radius: 8px; padding: 0.75rem 1rem; }
+  .spec-item-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 0.25rem; }
+  .spec-item-val { font-weight: 600; font-size: 0.95rem; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 9999;
+    background: var(--green-primary); color: #000;
+    padding: 0.9rem 1.5rem; border-radius: 8px;
+    font-weight: 600; font-size: 0.9rem;
+    display: flex; align-items: center; gap: 0.6rem;
+    transform: translateY(100px); opacity: 0;
+    transition: all 0.35s cubic-bezier(.34,1.56,.64,1);
+    pointer-events: none;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── SEARCH BAR ── */
+  .search-bar-wrap { position: relative; width: 280px; }
+  .search-bar {
+    width: 100%; padding: 0.6rem 1rem 0.6rem 2.5rem;
+    background: var(--black-card); border: 1px solid #2a2a2a;
+    border-radius: 6px; color: var(--white); font-family: var(--font-body); font-size: 0.88rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .search-bar:focus { border-color: var(--green-primary); }
+  .search-icon { position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.85rem; }
+
+  .brand-filter-bar { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .filter-btn {
+    padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.8rem;
+    background: var(--black-card); border: 1px solid #2a2a2a;
+    color: var(--muted); cursor: pointer; transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active { background: rgba(0,200,83,0.1); border-color: var(--green-primary); color: var(--green-primary); }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a3a3a; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav class="nav" id="main-nav">
+  <div class="nav-logo" onclick="showPage('home')"><i class="fas fa-car-side" style="margin-right:0.4rem;font-size:1.6rem;vertical-align:-2px;"></i>LANDKA</div>
+  <div class="nav-links">
+    <a onclick="showPage('home')" id="nav-home" class="active"><i class="fas fa-home" style="margin-right:0.3rem"></i> Home</a>
+    <a onclick="showPage('adverts')" id="nav-adverts"><i class="fas fa-bullhorn" style="margin-right:0.3rem"></i> Adverts</a>
+    <a onclick="showPage('browse')" id="nav-browse"><i class="fas fa-th-large" style="margin-right:0.3rem"></i> Browse</a>
+    <a onclick="showPage('backend')" id="nav-backend"><i class="fas fa-tachometer-alt" style="margin-right:0.3rem"></i> Dashboard</a>
+    <button class="nav-btn" onclick="showPage('login-owner')"><i class="fas fa-user-tie" style="margin-right:0.4rem"></i>Owner Login</button>
+    <button class="nav-btn" style="background:transparent;border:1px solid var(--green-primary);color:var(--green-primary);" onclick="showPage('login-customer')"><i class="fas fa-user" style="margin-right:0.4rem"></i>Sign In</button>
+  </div>
+</nav>
+
+<!-- ══════════════ PAGE: HOME ══════════════ -->
+<div class="page active" id="page-home">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-tag"><i class="fas fa-leaf" style="margin-right:0.4rem"></i> Kenya's #1 Car Marketplace</div>
+      <h1 class="hero-title">FIND YOUR<br>PERFECT <span>DRIVE</span></h1>
+      <p class="hero-sub">Landka connects car buyers, sellers, and dealers across Kenya. Browse thousands of verified listings from top brands.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('browse')"><i class="fas fa-search"></i> Browse Cars</button>
+        <button class="btn-outline" onclick="showPage('adverts')"><i class="fas fa-plus-circle"></i> Post Advert</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num">12K+</span><span class="stat-label">Listings</span></div>
+      <div class="stat-item"><span class="stat-num">340+</span><span class="stat-label">Dealers</span></div>
+      <div class="stat-item"><span class="stat-num">98%</span><span class="stat-label">Verified</span></div>
+    </div>
+    <div class="hero-car" aria-hidden="true"><i class="fas fa-car-side"></i></div>
+  </section>
+
+  <!-- Brands bar -->
+  <section class="section section-alt" style="padding:3rem 4rem;">
+    <div class="brands-scroll">
+      <div class="brand-chip active"><i class="fas fa-circle-check"></i> All Brands</div>
+      <div class="brand-chip"><i class="fas fa-bolt"></i> Toyota</div>
+      <div class="brand-chip"><i class="fas fa-gem"></i> Mercedes</div>
+      <div class="brand-chip"><i class="fas fa-crown"></i> BMW</div>
+      <div class="brand-chip"><i class="fas fa-fire"></i> Subaru</div>
+      <div class="brand-chip"><i class="fas fa-star"></i> Lexus</div>
+      <div class="brand-chip"><i class="fas fa-tachometer-alt"></i> Mazda</div>
+      <div class="brand-chip"><i class="fas fa-leaf"></i> Nissan</div>
+      <div class="brand-chip"><i class="fas fa-shield-halved"></i> Land Rover</div>
+      <div class="brand-chip"><i class="fas fa-mountain-sun"></i> Mitsubishi</div>
+      <div class="brand-chip"><i class="fas fa-trophy"></i> Porsche</div>
+      <div class="brand-chip"><i class="fas fa-rocket"></i> Tesla</div>
+    </div>
+  </section>
+
+  <!-- Featured cars -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-tag"><i class="fas fa-fire-flame-curved" style="margin-right:0.3rem"></i> Featured Listings</span>
+      <h2 class="section-title">TOP PICKS TODAY</h2>
+      <p class="section-sub">Hand-picked vehicles verified by our Landka team</p>
+    </div>
+    <div class="cars-grid" id="home-cars"></div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <button class="btn-outline" onclick="showPage('browse')"><i class="fas fa-th-large" style="margin-right:0.5rem"></i>View All Listings</button>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section section-alt">
+    <div class="section-header">
+      <span class="section-tag"><i class="fas fa-stars" style="margin-right:0.3rem"></i> Why Landka</span>
+      <h2 class="section-title">BUILT FOR KENYA'S ROADS</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-shield-check"></i></div>
+        <div class="feature-title">Verified Listings</div>
+        <div class="feature-desc">Every vehicle is inspected and verified by our expert team before going live on Landka.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-handshake"></i></div>
+        <div class="feature-title">Secure Transactions</div>
+        <div class="feature-desc">Our escrow-based payment system ensures your money is protected every step of the way.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-car-burst"></i></div>
+        <div class="feature-title">Free Vehicle Reports</div>
+        <div class="feature-desc">Get full accident history, ownership records, and mileage verification on any listed car.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-headset"></i></div>
+        <div class="feature-title">24/7 Support</div>
+        <div class="feature-desc">Our customer care team is available round the clock via phone, WhatsApp, and live chat.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-percent"></i></div>
+        <div class="feature-title">Finance Options</div>
+        <div class="feature-desc">Partner with top Kenyan banks for competitive car loan rates starting at 12% p.a.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-location-dot"></i></div>
+        <div class="feature-title">Nationwide Network</div>
+        <div class="feature-desc">Dealers and sellers from Nairobi, Mombasa, Kisumu, Nakuru and every county in Kenya.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div>
+      <div class="footer-brand"><i class="fas fa-car-side" style="margin-right:0.5rem;font-size:1.6rem;vertical-align:-2px;"></i>LANDKA</div>
+      <p class="footer-copy">Kenya's most trusted car marketplace. Buy, sell, and finance vehicles with confidence.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a>About Us</a><a>Careers</a><a>Press</a><a>Blog</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a>Buy a Car</a><a>Sell a Car</a><a>Car Finance</a><a>Insurance</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a>Help Center</a><a>Contact Us</a><a>Safety Tips</a><a>Sitemap</a>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <span>© 2025 Landka Ltd. All rights reserved.</span>
+    <div class="footer-socials">
+      <div class="footer-social"><i class="fab fa-facebook-f"></i></div>
+      <div class="footer-social"><i class="fab fa-x-twitter"></i></div>
+      <div class="footer-social"><i class="fab fa-instagram"></i></div>
+      <div class="footer-social"><i class="fab fa-whatsapp"></i></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE: BROWSE ══════════════ -->
+<div class="page" id="page-browse">
+  <section class="section" style="padding-top:calc(68px + 3rem)">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <span class="section-tag"><i class="fas fa-th-large" style="margin-right:0.3rem"></i> Marketplace</span>
+        <h2 class="section-title" style="font-size:2.2rem;">ALL LISTINGS</h2>
+      </div>
+      <div class="search-bar-wrap">
+        <i class="fas fa-search search-icon"></i>
+        <input class="search-bar" placeholder="Search make, model…" oninput="filterCars(this.value)">
+      </div>
+    </div>
+    <div class="brand-filter-bar" id="browse-filters"></div>
+    <div class="cars-grid" id="browse-cars"></div>
+  </section>
+</div>
+
+<!-- ══════════════ PAGE: ADVERTS ══════════════ -->
+<div class="page" id="page-adverts">
+  <section class="section" style="padding-top:calc(68px + 3rem)">
+    <div class="section-header">
+      <span class="section-tag"><i class="fas fa-bullhorn" style="margin-right:0.3rem"></i> Advertising</span>
+      <h2 class="section-title">PROMOTE YOUR VEHICLE</h2>
+      <p class="section-sub">Reach thousands of verified buyers across Kenya with Landka advertising packages</p>
+    </div>
+    <div class="ads-grid">
+      <div class="ad-card ad-card-1">
+        <div class="ad-icon"><i class="fas fa-crown"></i></div>
+        <div class="ad-tag"><i class="fas fa-trophy" style="margin-right:0.3rem"></i>Premium Package</div>
+        <div class="ad-title">FEATURED PLACEMENT</div>
+        <div class="ad-desc">Get your car on the homepage hero section and top of search results for maximum visibility.</div>
+        <div class="ad-cta">From KES 4,500/week <i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="ad-card ad-card-2">
+        <div class="ad-icon"><i class="fas fa-bolt"></i></div>
+        <div class="ad-tag"><i class="fas fa-rocket" style="margin-right:0.3rem"></i>Boost Package</div>
+        <div class="ad-title">TURBO BOOST</div>
+        <div class="ad-desc">Push your listing to the top of search results instantly and get 5× more enquiries.</div>
+        <div class="ad-cta">From KES 1,200/3 days <i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="ad-card ad-card-wide" style="background:linear-gradient(135deg,#0a2e1a,#001a0a);border:1px solid #1a4a2a;">
+        <div class="ad-icon" style="font-size:9rem;top:1rem;right:3rem;"><i class="fas fa-car-side"></i></div>
+        <div class="ad-tag"><i class="fas fa-building" style="margin-right:0.3rem"></i>Dealer Programme</div>
+        <div class="ad-title">LIST YOUR ENTIRE FLEET</div>
+        <div class="ad-desc">Unlimited listings, dedicated dealer profile, badge verification, and analytics dashboard for your showroom.</div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="showPage('login-owner')"><i class="fas fa-user-tie"></i> Register as Dealer</button>
+          <button class="btn-outline">Download Brochure</button>
+        </div>
+      </div>
+      <div class="ad-card ad-card-3">
+        <div class="ad-icon"><i class="fas fa-camera"></i></div>
+        <div class="ad-tag"><i class="fas fa-images" style="margin-right:0.3rem"></i>Media Add-on</div>
+        <div class="ad-title">PHOTO + VIDEO</div>
+        <div class="ad-desc">Professional photography and walkaround video service for your listing. Available in Nairobi.</div>
+        <div class="ad-cta">From KES 2,800 <i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="ad-card" style="background:linear-gradient(135deg,#1a0a2a,#0a0a1a);border:1px solid #2a1a3a;">
+        <div class="ad-icon"><i class="fas fa-share-nodes"></i></div>
+        <div class="ad-tag"><i class="fas fa-hashtag" style="margin-right:0.3rem"></i>Social Blast</div>
+        <div class="ad-title">SOCIAL MEDIA PUSH</div>
+        <div class="ad-desc">We share your listing to our 150K+ followers on Instagram, TikTok, and Facebook.</div>
+        <div class="ad-cta">From KES 800/post <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </div>
+
+    <!-- Post an ad form -->
+    <div style="margin-top:4rem;max-width:680px;">
+      <h3 style="font-family:var(--font-display);font-size:2rem;margin-bottom:0.5rem;letter-spacing:1px;">POST YOUR FREE LISTING</h3>
+      <p style="color:var(--muted);margin-bottom:2rem;">Standard listings are free — upgrades are optional</p>
+      <div style="background:var(--black-card);border:1px solid #2a2a2a;border-radius:12px;padding:2rem;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+          <div class="form-group">
+            <label class="form-label">Make / Brand</label>
+            <div class="input-icon-wrap"><i class="fas fa-car input-icon"></i><input class="form-input" placeholder="e.g. Toyota" style="color:var(--white)"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Model</label>
+            <div class="input-icon-wrap"><i class="fas fa-car-rear input-icon"></i><input class="form-input" placeholder="e.g. Prado" style="color:var(--white)"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Year</label>
+            <div class="input-icon-wrap"><i class="fas fa-calendar input-icon"></i><input class="form-input" placeholder="e.g. 2020" style="color:var(--white)"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Price (KES)</label>
+            <div class="input-icon-wrap"><i class="fas fa-tag input-icon"></i><input class="form-input" placeholder="e.g. 3,500,000" style="color:var(--white)"></div>
+          </div>
+          <div class="form-group" style="grid-column:1/-1">
+            <label class="form-label">Description</label>
+            <textarea class="form-input" rows="3" placeholder="Condition, features, history…" style="color:var(--white);resize:vertical"></textarea>
+          </div>
+        </div>
+        <button class="btn-primary" style="margin-top:0.5rem;" onclick="showToast('Listing submitted! We\'ll review within 24 hours.')"><i class="fas fa-paper-plane"></i> Submit Listing</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ PAGE: LOGIN CUSTOMER ══════════════ -->
+<div class="page" id="page-login-customer">
+  <div style="position:fixed;top:1.2rem;left:1.5rem;z-index:200;cursor:pointer;" onclick="showPage('home')">
+    <span style="font-family:var(--font-display);font-size:1.8rem;letter-spacing:3px;color:var(--green-primary);"><i class="fas fa-car-side" style="margin-right:0.3rem;font-size:1.4rem;vertical-align:-2px;"></i>LANDKA</span>
+  </div>
+  <div class="login-left">
+    <div class="login-tagline">Drive your dreams</div>
+    <h1 class="login-headline">WELCOME<br>BACK TO <span>LANDKA</span></h1>
+    <p class="login-copy">Sign in to track your saved listings, manage enquiries, and continue your car search journey.</p>
+    <div class="login-deco" aria-hidden="true"><i class="fas fa-car-side"></i></div>
+  </div>
+  <div class="login-right">
+    <div class="login-form-wrap">
+      <div class="role-badge"><i class="fas fa-user"></i> Customer Portal</div>
+      <h2 class="login-form-title">SIGN IN</h2>
+      <p class="login-form-sub">Access your Landka buyer account</p>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <div class="input-icon-wrap"><i class="fas fa-envelope input-icon"></i><input type="email" class="form-input" placeholder="you@example.com"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-icon-wrap"><i class="fas fa-lock input-icon"></i><input type="password" class="form-input" placeholder="••••••••"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;">
+        <label style="font-size:0.82rem;color:rgba(255,255,255,0.4);display:flex;align-items:center;gap:0.4rem;cursor:pointer;"><input type="checkbox" style="accent-color:var(--green-primary)"> Remember me</label>
+        <a style="font-size:0.82rem;color:var(--green-primary);cursor:pointer;text-decoration:none;">Forgot password?</a>
+      </div>
+      <button class="btn-login" onclick="showToast('Welcome back! 👋');showPage('browse');"><i class="fas fa-right-to-bracket"></i> Sign In</button>
+      <div class="form-divider">or continue with</div>
+      <div class="social-btns">
+        <button class="social-btn"><i class="fab fa-google"></i> Google</button>
+        <button class="social-btn"><i class="fab fa-facebook-f"></i> Facebook</button>
+      </div>
+      <div class="login-switch">Don't have an account? <a onclick="showToast('Registration page coming soon!')">Create one free</a></div>
+      <div class="login-switch" style="margin-top:0.75rem;">Are you a dealer? <a onclick="showPage('login-owner')">Owner login →</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE: LOGIN OWNER ══════════════ -->
+<div class="page" id="page-login-owner">
+  <div style="position:fixed;top:1.2rem;left:1.5rem;z-index:200;cursor:pointer;" onclick="showPage('home')">
+    <span style="font-family:var(--font-display);font-size:1.8rem;letter-spacing:3px;color:var(--green-primary);"><i class="fas fa-car-side" style="margin-right:0.3rem;font-size:1.4rem;vertical-align:-2px;"></i>LANDKA</span>
+  </div>
+  <div class="login-left">
+    <div class="login-tagline">Dealer & Seller access</div>
+    <h1 class="login-headline">MANAGE YOUR<br><span>FLEET &</span> SALES</h1>
+    <p class="login-copy">The Landka Owner Portal gives dealers and private sellers powerful tools to list, manage, and track their inventory in real time.</p>
+    <div style="margin-top:2rem;display:flex;flex-direction:column;gap:0.75rem;">
+      <div style="display:flex;align-items:center;gap:0.75rem;color:rgba(255,255,255,0.6);font-size:0.9rem;"><i class="fas fa-check-circle" style="color:var(--green-primary)"></i> Unlimited car listings</div>
+      <div style="display:flex;align-items:center;gap:0.75rem;color:rgba(255,255,255,0.6);font-size:0.9rem;"><i class="fas fa-check-circle" style="color:var(--green-primary)"></i> Real-time analytics dashboard</div>
+      <div style="display:flex;align-items:center;gap:0.75rem;color:rgba(255,255,255,0.6);font-size:0.9rem;"><i class="fas fa-check-circle" style="color:var(--green-primary)"></i> Lead management & enquiry inbox</div>
+      <div style="display:flex;align-items:center;gap:0.75rem;color:rgba(255,255,255,0.6);font-size:0.9rem;"><i class="fas fa-check-circle" style="color:var(--green-primary)"></i> Verified Dealer badge</div>
+    </div>
+    <div class="login-deco" aria-hidden="true"><i class="fas fa-building"></i></div>
+  </div>
+  <div class="login-right">
+    <div class="login-form-wrap">
+      <div class="role-badge"><i class="fas fa-user-tie"></i> Owner / Dealer Portal</div>
+      <h2 class="login-form-title">DEALER LOGIN</h2>
+      <p class="login-form-sub">Access your Landka business account</p>
+      <div class="form-group">
+        <label class="form-label">Business Email</label>
+        <div class="input-icon-wrap"><i class="fas fa-envelope input-icon"></i><input type="email" class="form-input" placeholder="dealer@showroom.co.ke"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-icon-wrap"><i class="fas fa-lock input-icon"></i><input type="password" class="form-input" placeholder="••••••••"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Dealer ID (optional)</label>
+        <div class="input-icon-wrap"><i class="fas fa-id-card input-icon"></i><input class="form-input" placeholder="LND-XXXX" style="color:var(--white)"></div>
+      </div>
+      <button class="btn-login" onclick="showToast('Dealer portal loaded! 🚗');showPage('backend');"><i class="fas fa-tachometer-alt"></i> Access Dashboard</button>
+      <div class="form-divider">new dealer?</div>
+      <button class="btn-outline" style="width:100%;justify-content:center;" onclick="showToast('Dealer registration coming soon!')"><i class="fas fa-plus-circle"></i> Register Your Dealership</button>
+      <div class="login-switch" style="margin-top:1.25rem;">Looking to buy? <a onclick="showPage('login-customer')">Customer login →</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE: BACKEND DASHBOARD ══════════════ -->
+<div class="page" id="page-backend">
+  <nav class="nav">
+    <div class="nav-logo" onclick="showPage('home')"><i class="fas fa-car-side" style="margin-right:0.4rem;font-size:1.6rem;vertical-align:-2px;"></i>LANDKA</div>
+    <div class="nav-links">
+      <a><i class="fas fa-building" style="margin-right:0.3rem"></i> My Dealership</a>
+      <a style="color:var(--green-primary)"><i class="fas fa-tachometer-alt" style="margin-right:0.3rem"></i> Dashboard</a>
+      <button class="nav-btn" style="background:transparent;border:1px solid #3a3a3a;color:var(--muted);" onclick="showPage('home')"><i class="fas fa-arrow-left" style="margin-right:0.4rem"></i>Exit</button>
+    </div>
+  </nav>
+  <div class="backend-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Overview</div>
+        <div class="sidebar-item active" onclick="backendTab('inventory')"><i class="fas fa-car"></i> Inventory <span class="sidebar-count">18</span></div>
+        <div class="sidebar-item" onclick="backendTab('analytics')"><i class="fas fa-chart-bar"></i> Analytics</div>
+        <div class="sidebar-item" onclick="backendTab('enquiries')"><i class="fas fa-comment-dots"></i> Enquiries <span class="sidebar-count">5</span></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Management</div>
+        <div class="sidebar-item" onclick="backendTab('brands')"><i class="fas fa-layer-group"></i> Car Brands</div>
+        <div class="sidebar-item" onclick="backendTab('add')"><i class="fas fa-plus-circle"></i> Add Listing</div>
+        <div class="sidebar-item" onclick="backendTab('promotions')"><i class="fas fa-ad"></i> Promotions</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Account</div>
+        <div class="sidebar-item" onclick="backendTab('profile')"><i class="fas fa-building"></i> Dealer Profile</div>
+        <div class="sidebar-item" onclick="backendTab('settings')"><i class="fas fa-gear"></i> Settings</div>
+        <div class="sidebar-item" onclick="showPage('home')"><i class="fas fa-right-from-bracket"></i> Logout</div>
+      </div>
+    </aside>
+
+    <!-- Main area -->
+    <main class="backend-main" id="backend-content">
+      <!-- Inventory Tab (default) -->
+      <div id="tab-inventory">
+        <div class="backend-header">
+          <div><div class="backend-title">INVENTORY</div><div class="backend-sub">Managing 18 active listings</div></div>
+          <button class="btn-primary" onclick="showToast('Add listing form opened!')"><i class="fas fa-plus"></i> Add Car</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label"><i class="fas fa-car"></i> Total Listings</div><div class="kpi-value">18</div><div class="kpi-change">↑ 3 this month</div></div>
+          <div class="kpi-card"><div class="kpi-label"><i class="fas fa-eye"></i> Page Views</div><div class="kpi-value">4,280</div><div class="kpi-change">↑ 12% this week</div></div>
+          <div class="kpi-card"><div class="kpi-label"><i class="fas fa-phone-flip"></i> Enquiries</div><div class="kpi-value">41</div><div class="kpi-change">↑ 5 unread</div></div>
+          <div class="kpi-card"><div class="kpi-label"><i class="fas fa-circle-check"></i> Sold</div><div class="kpi-value">7</div><div class="kpi-change">KES 21.4M total</div></div>
+        </div>
+        <div class="backend-panel">
+          <div class="panel-header">
+            <div class="panel-title"><i class="fas fa-list"></i> All Vehicles</div>
+            <div class="panel-action" onclick="showToast('Filters applied!')"><i class="fas fa-filter" style="margin-right:0.3rem"></i>Filter</div>
+          </div>
+          <table class="cars-table" id="backend-table"></table>
+        </div>
+      </div>
+
+      <!-- Analytics Tab -->
+      <div id="tab-analytics" style="display:none;">
+        <div class="backend-header"><div><div class="backend-title">ANALYTICS</div><div class="backend-sub">Last 30 days performance</div></div></div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label"><i class="fas fa-eye"></i> Total Views</div><div class="kpi-value">12,940</div><div class="kpi-change">↑ 18%</div></div>
+          <div class="kpi-card"><div class="kpi-label"><i class="fas fa-arrow-pointer"></i> Click Rate</div><div class="kpi-value">6.2%</div><div class="kpi-change">↑ 1.1%</div></div>
+          <div class="kpi-card"><div class="kpi-label"><i class="fas fa-comment"></i> Enquiries</div><div class="kpi-value">41</div><div class="kpi-change">↑ 9 vs last month</div></div>
+          <div class="kpi-card"><div class="kpi-label"><i class="fas fa-money-bill-wave"></i> Revenue</div><div class="kpi-value">21.4M</div><div class="kpi-change">KES this quarter</div></div>
+        </div>
+        <div class="backend-panel" style="padding:2rem;">
+          <div style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:1rem;letter-spacing:1px;">WEEKLY VIEWS</div>
+          <div style="display:flex;align-items:flex-end;gap:0.75rem;height:160px;">
+            ${[420,610,580,720,850,640,900].map((v,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:0.4rem;"><div style="width:100%;background:rgba(0,200,83,0.2);border:1px solid rgba(0,200,83,0.3);border-radius:4px 4px 0 0;height:${v/900*100}%;transition:background 0.2s;cursor:pointer;" onmouseover="this.style.background='rgba(0,200,83,0.5)'" onmouseout="this.style.background='rgba(0,200,83,0.2)'"></div><span style="font-size:0.7rem;color:var(--muted);">${['M','T','W','T','F','S','S'][i]}</span></div>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      <!-- Enquiries Tab -->
+      <div id="tab-enquiries" style="display:none;">
+        <div class="backend-header"><div><div class="backend-title">ENQUIRIES</div><div class="backend-sub">5 unread messages</div></div></div>
+        <div class="backend-panel">
+          <div class="panel-header"><div class="panel-title"><i class="fas fa-inbox"></i> Inbox</div></div>
+          ${[{n:'James Mwangi',car:'Toyota Prado 2020',msg:'Is this still available? I can come view today.',t:'10 min ago',new:true},{n:'Faith Njeri',car:'Subaru Forester 2019',msg:'What is your best price for this car?',t:'1 hr ago',new:true},{n:'Kevin Otieno',car:'Mercedes C200',msg:'Does it come with a warranty?',t:'3 hrs ago',new:false},{n:'Mary Wanjiku',car:'BMW X5 2018',msg:'Can I pay in installments?',t:'Yesterday',new:false},{n:'Ali Hassan',car:'Mitsubishi Outlander',msg:'Is the 4WD fully functional?',t:'2 days ago',new:false}].map(e=>`
+          <div style="display:flex;gap:1rem;padding:1.25rem 1.5rem;border-bottom:1px solid #141414;cursor:pointer;transition:background 0.15s;" onmouseover="this.style.background='rgba(255,255,255,0.02)'" onmouseout="this.style.background='transparent'">
+            <div style="width:40px;height:40px;border-radius:50%;background:rgba(0,200,83,0.15);display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:600;color:var(--green-primary);flex-shrink:0;">${e.n.split(' ').map(x=>x[0]).join('')}</div>
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.2rem;">
+                <span style="font-weight:600;font-size:0.9rem;">${e.n} ${e.new?'<span style="background:var(--green-primary);color:#000;font-size:0.6rem;padding:1px 5px;border-radius:50px;margin-left:0.4rem;">NEW</span>':''}</span>
+                <span style="font-size:0.75rem;color:var(--muted);">${e.t}</span>
+              </div>
+              <div style="font-size:0.78rem;color:var(--green-primary);margin-bottom:0.2rem;">${e.car}</div>
+              <div style="font-size:0.85rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${e.msg}</div>
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>
+
+      <!-- Brands Tab -->
+      <div id="tab-brands" style="display:none;">
+        <div class="backend-header"><div><div class="backend-title">CAR BRANDS</div><div class="backend-sub">All makes in the Landka catalogue</div></div></div>
+        <div class="brands-grid-main" id="backend-brands"></div>
+      </div>
+
+      <!-- Add Listing Tab -->
+      <div id="tab-add" style="display:none;">
+        <div class="backend-header"><div><div class="backend-title">ADD LISTING</div><div class="backend-sub">Post a new vehicle to the marketplace</div></div></div>
+        <div class="backend-panel" style="padding:2rem;max-width:680px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+            <div class="form-group"><label class="form-label">Brand</label><div class="input-icon-wrap"><i class="fas fa-car input-icon"></i><input class="form-input" placeholder="e.g. Toyota" style="color:var(--white)"></div></div>
+            <div class="form-group"><label class="form-label">Model</label><div class="input-icon-wrap"><i class="fas fa-car-rear input-icon"></i><input class="form-input" placeholder="e.g. Land Cruiser" style="color:var(--white)"></div></div>
+            <div class="form-group"><label class="form-label">Year</label><input class="form-input" placeholder="2022" style="color:var(--white)"></div>
+            <div class="form-group"><label class="form-label">Mileage (km)</label><input class="form-input" placeholder="45,000" style="color:var(--white)"></div>
+            <div class="form-group"><label class="form-label">Price (KES)</label><input class="form-input" placeholder="4,200,000" style="color:var(--white)"></div>
+            <div class="form-group"><label class="form-label">Condition</label><select class="form-input" style="color:var(--white)"><option>Foreign Used</option><option>Locally Used</option><option>Brand New</option></select></div>
+            <div class="form-group" style="grid-column:1/-1"><label class="form-label">Description</label><textarea class="form-input" rows="3" placeholder="Engine, gearbox, features, history…" style="color:var(--white);resize:vertical"></textarea></div>
+          </div>
+          <button class="btn-primary" style="margin-top:0.5rem;" onclick="showToast('Listing added to inventory! 🚗')"><i class="fas fa-upload"></i> Publish Listing</button>
+        </div>
+      </div>
+
+      <!-- Promotions Tab -->
+      <div id="tab-promotions" style="display:none;">
+        <div class="backend-header"><div><div class="backend-title">PROMOTIONS</div><div class="backend-sub">Boost your listings for more visibility</div></div></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;">
+          ${[{name:'Standard',price:'Free',features:['1 listing','Basic photos','7-day listing'],color:'#2a2a2a'},{name:'Boost',price:'KES 1,200',features:['Top of results','3 days boost','Priority support'],color:'#0a2e1a'},{name:'Premium',price:'KES 4,500',features:['Homepage feature','Unlimited photos','30-day listing','Analytics'],color:'#1a0a2a'}].map(p=>`
+          <div style="background:var(--black-card);border:1px solid ${p.color};border-radius:12px;padding:1.75rem;text-align:center;">
+            <div style="font-family:var(--font-display);font-size:1.6rem;letter-spacing:1px;margin-bottom:0.5rem;">${p.name}</div>
+            <div style="font-family:var(--font-mono);font-size:1.3rem;color:var(--green-primary);margin-bottom:1.25rem;">${p.price}</div>
+            <div style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.5rem;">${p.features.map(f=>`<div style="font-size:0.85rem;color:var(--muted);display:flex;align-items:center;gap:0.4rem;justify-content:center;"><i class="fas fa-check" style="color:var(--green-primary)"></i>${f}</div>`).join('')}</div>
+            <button class="btn-primary" style="width:100%;justify-content:center;" onclick="showToast('${p.name} plan activated!')">Choose ${p.name}</button>
+          </div>`).join('')}
+        </div>
+      </div>
+
+      <!-- Profile Tab -->
+      <div id="tab-profile" style="display:none;">
+        <div class="backend-header"><div><div class="backend-title">DEALER PROFILE</div><div class="backend-sub">Your public showroom page</div></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+          <div class="backend-panel" style="padding:2rem;">
+            <div style="display:flex;align-items:center;gap:1.25rem;margin-bottom:1.5rem;">
+              <div style="width:64px;height:64px;border-radius:12px;background:rgba(0,200,83,0.1);border:1px solid rgba(0,200,83,0.3);display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:var(--green-primary);"><i class="fas fa-building"></i></div>
+              <div><div style="font-family:var(--font-display);font-size:1.6rem;letter-spacing:1px;">NAIROBI MOTORS</div><div style="font-size:0.8rem;color:var(--muted);">Verified Dealer · Est. 2015</div></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.75rem;">
+              <div style="display:flex;justify-content:space-between;padding:0.75rem;background:rgba(255,255,255,0.02);border-radius:6px;font-size:0.88rem;"><span style="color:var(--muted);">Location</span><span>Westlands, Nairobi</span></div>
+              <div style="display:flex;justify-content:space-between;padding:0.75rem;background:rgba(255,255,255,0.02);border-radius:6px;font-size:0.88rem;"><span style="color:var(--muted);">Phone</span><span>+254 700 123 456</span></div>
+              <div style="display:flex;justify-content:space-between;padding:0.75rem;background:rgba(255,255,255,0.02);border-radius:6px;font-size:0.88rem;"><span style="color:var(--muted);">Plan</span><span style="color:var(--green-primary);">Premium Dealer</span></div>
+              <div style="display:flex;justify-content:space-between;padding:0.75rem;background:rgba(255,255,255,0.02);border-radius:6px;font-size:0.88rem;"><span style="color:var(--muted);">Rating</span><span>⭐ 4.8 (124 reviews)</span></div>
+            </div>
+          </div>
+          <div class="backend-panel" style="padding:2rem;">
+            <div style="font-weight:600;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-chart-pie" style="color:var(--green-primary)"></i> Performance</div>
+            <div style="display:flex;flex-direction:column;gap:1rem;">
+              ${[['Response rate','94%',94],['Profile completion','87%',87],['Repeat buyers','38%',38]].map(([l,v,p])=>`<div><div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:0.4rem;"><span style="color:var(--muted);">${l}</span><span>${v}</span></div><div style="height:6px;background:#2a2a2a;border-radius:3px;overflow:hidden;"><div style="height:100%;width:${p}%;background:var(--green-primary);border-radius:3px;"></div></div></div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Tab -->
+      <div id="tab-settings" style="display:none;">
+        <div class="backend-header"><div><div class="backend-title">SETTINGS</div><div class="backend-sub">Account and notification preferences</div></div></div>
+        <div class="backend-panel" style="padding:2rem;max-width:560px;">
+          <div style="font-weight:600;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-bell" style="color:var(--green-primary)"></i> Notifications</div>
+          ${[['Email alerts on new enquiries','true'],['SMS for listing approved','false'],['Weekly performance report','true'],['Promotional offers','false']].map(([l,c])=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:0.9rem 0;border-bottom:1px solid #1e1e1e;"><span style="font-size:0.9rem;">${l}</span><label style="position:relative;display:inline-block;width:40px;height:22px;cursor:pointer;"><input type="checkbox" ${c==='true'?'checked':''} style="opacity:0;width:0;height:0;"><span style="position:absolute;inset:0;background:${c==='true'?'var(--green-primary)':'#2a2a2a'};border-radius:50px;transition:0.2s;"></span><span style="position:absolute;left:${c==='true'?'20px':'2px'};top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:0.2s;"></span></label></div>`).join('')}
+          <button class="btn-primary" style="margin-top:1.5rem;" onclick="showToast('Settings saved!')"><i class="fas fa-save"></i> Save Settings</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ══════ CAR DETAIL MODAL ══════ -->
+<div class="modal-overlay" id="car-modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<!-- ══════ TOAST ══════ -->
+<div class="toast" id="toast"><i class="fas fa-circle-check"></i><span id="toast-msg"></span></div>
+
+<script>
+const CARS = [
+  {id:1,brand:'Toyota',name:'Prado TX',year:2020,price:'KES 4,850,000',fuel:'Diesel',trans:'Auto',km:'38,000',status:'available',icon:'🚙',tag:'HOT',color:'Silver',engine:'3.0L V6',hp:'163hp'},
+  {id:2,brand:'Mercedes',name:'C200 AMG',year:2021,price:'KES 5,200,000',fuel:'Petrol',trans:'Auto',km:'22,000',status:'available',icon:'🏎',tag:'NEW',color:'Black',engine:'2.0L Turbo',hp:'204hp'},
+  {id:3,brand:'BMW',name:'X5 M Sport',year:2018,price:'KES 4,100,000',fuel:'Petrol',trans:'Auto',km:'61,000',status:'reserved',icon:'🚗',tag:'',color:'White',engine:'3.0L Inline-6',hp:'340hp'},
+  {id:4,brand:'Subaru',name:'Forester XT',year:2019,price:'KES 2,650,000',fuel:'Petrol',trans:'CVT',km:'54,000',status:'available',icon:'🚘',tag:'4WD',color:'Blue',engine:'2.0T Boxer',hp:'170hp'},
+  {id:5,brand:'Lexus',name:'LX 570',year:2017,price:'KES 7,800,000',fuel:'Petrol',trans:'Auto',km:'78,000',status:'available',icon:'🛻',tag:'',color:'White',engine:'5.7L V8',hp:'383hp'},
+  {id:6,brand:'Mazda',name:'CX-5 AWD',year:2022,price:'KES 3,100,000',fuel:'Petrol',trans:'Auto',km:'12,000',status:'available',icon:'🚙',tag:'NEW',color:'Red',engine:'2.5L SkyActiv',hp:'187hp'},
+  {id:7,brand:'Nissan',name:'X-Trail',year:2019,price:'KES 2,480,000',fuel:'Petrol',trans:'CVT',km:'49,000',status:'sold',icon:'🚗',tag:'',color:'Grey',engine:'2.0L MR20',hp:'144hp'},
+  {id:8,brand:'Land Rover',name:'Defender 110',year:2021,price:'KES 8,950,000',fuel:'Diesel',trans:'Auto',km:'29,000',status:'available',icon:'🛻',tag:'OFF-ROAD',color:'Green',engine:'3.0L Ingenium',hp:'300hp'},
+  {id:9,brand:'Mitsubishi',name:'Outlander PHEV',year:2022,price:'KES 3,750,000',fuel:'Hybrid',trans:'Auto',km:'8,000',status:'available',icon:'🚙',tag:'ECO',color:'Silver',engine:'2.4L PHEV',hp:'224hp'},
+  {id:10,brand:'Porsche',name:'Cayenne S',year:2020,price:'KES 9,200,000',fuel:'Petrol',trans:'Auto',km:'31,000',status:'reserved',icon:'🏎',tag:'SPORT',color:'Black',engine:'2.9L Biturbo V6',hp:'440hp'},
+  {id:11,brand:'Tesla',name:'Model Y LR',year:2023,price:'KES 6,400,000',fuel:'Electric',trans:'Auto',km:'5,200',status:'available',icon:'⚡',tag:'EV',color:'White',engine:'Dual Motor',hp:'450hp'},
+  {id:12,brand:'Toyota',name:'Hilux V6 4x4',year:2021,price:'KES 5,100,000',fuel:'Diesel',trans:'Manual',km:'44,000',status:'available',icon:'🛻',tag:'',color:'White',engine:'2.8L GD6 Turbo',hp:'204hp'},
+];
+
+const BRANDS = [
+  {name:'Toyota',icon:'🚗',count:124},
+  {name:'Mercedes',icon:'🏎',count:87},
+  {name:'BMW',icon:'🚙',count:76},
+  {name:'Subaru',icon:'🚘',count:58},
+  {name:'Lexus',icon:'🛻',count:41},
+  {name:'Mazda',icon:'🚗',count:95},
+  {name:'Nissan',icon:'🚙',count:110},
+  {name:'Land Rover',icon:'🛻',count:33},
+  {name:'Mitsubishi',icon:'🚙',count:62},
+  {name:'Porsche',icon:'🏎',count:18},
+  {name:'Tesla',icon:'⚡',count:14},
+  {name:'Honda',icon:'🚗',count:89},
+  {name:'Volkswagen',icon:'🚘',count:47},
+  {name:'Audi',icon:'🏎',count:39},
+  {name:'Hyundai',icon:'🚙',count:72},
+  {name:'Kia',icon:'🚗',count:55},
+];
+
+function carCard(c, onclick='') {
+  const statusColor = c.status==='available'?'status-available':c.status==='sold'?'status-sold':'status-reserved';
+  return `<div class="car-card" onclick="openCarModal(${c.id})">
+    <div class="car-img">${c.icon}${c.tag?`<span class="car-badge">${c.tag}</span>`:''}</div>
+    <div class="car-info">
+      <div class="car-brand">${c.brand}</div>
+      <div class="car-name">${c.name} <span style="font-size:1rem;color:var(--muted);font-family:var(--font-body);font-weight:400;">${c.year}</span></div>
+      <div class="car-specs">
+        <span class="car-spec"><i class="fas fa-gas-pump"></i> ${c.fuel}</span>
+        <span class="car-spec"><i class="fas fa-gears"></i> ${c.trans}</span>
+        <span class="car-spec"><i class="fas fa-road"></i> ${c.km} km</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div class="car-price">${c.price} <small>/negotiable</small></div>
+        <span class="status-badge ${statusColor}">${c.status}</span>
+      </div>
+      <div class="car-actions">
+        <button class="car-btn" onclick="event.stopPropagation();showToast('Enquiry sent for ${c.brand} ${c.name}!')"><i class="fas fa-phone"></i> Enquire</button>
+        <button class="car-btn primary" onclick="event.stopPropagation();openCarModal(${c.id})"><i class="fas fa-eye"></i> View</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderHomeCars() {
+  document.getElementById('home-cars').innerHTML = CARS.slice(0,6).map(c=>carCard(c)).join('');
+}
+
+function renderBrowseCars(filter='') {
+  const fil = filter.toLowerCase();
+  const filtered = CARS.filter(c=>!fil||c.brand.toLowerCase().includes(fil)||c.name.toLowerCase().includes(fil));
+  document.getElementById('browse-cars').innerHTML = filtered.map(c=>carCard(c)).join('');
+}
+
+function filterCars(v) { renderBrowseCars(v); }
+
+function renderBrowseFilters() {
+  const brands = [...new Set(CARS.map(c=>c.brand))];
+  const wrap = document.getElementById('browse-filters');
+  wrap.innerHTML = `<button class="filter-btn active" onclick="setFilter(this,'')">All</button>` +
+    brands.map(b=>`<button class="filter-btn" onclick="setFilter(this,'${b}')">${b}</button>`).join('');
+}
+
+function setFilter(btn, brand) {
+  document.querySelectorAll('#browse-filters .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderBrowseCars(brand);
+}
+
+function renderBackendTable() {
+  const t = document.getElementById('backend-table');
+  t.innerHTML = `<thead><tr><th></th><th>Vehicle</th><th>Year</th><th>Price</th><th>km</th><th>Status</th><th>Views</th><th>Actions</th></tr></thead>
+  <tbody>${CARS.map(c=>{
+    const sc = c.status==='available'?'status-available':c.status==='sold'?'status-sold':'status-reserved';
+    return `<tr>
+      <td><span class="car-thumb">${c.icon}</span></td>
+      <td><div style="font-weight:600;">${c.brand} ${c.name}</div><div style="font-size:0.75rem;color:var(--muted);">${c.fuel} · ${c.trans}</div></td>
+      <td>${c.year}</td>
+      <td style="font-family:var(--font-mono);font-size:0.85rem;color:var(--green-primary);">${c.price}</td>
+      <td>${c.km}</td>
+      <td><span class="status-badge ${sc}">${c.status}</span></td>
+      <td style="color:var(--muted);">${Math.floor(Math.random()*400+50)}</td>
+      <td>
+        <button class="table-action" title="Edit" onclick="showToast('Editing ${c.brand} ${c.name}...')"><i class="fas fa-pen"></i></button>
+        <button class="table-action" title="View" onclick="openCarModal(${c.id})"><i class="fas fa-eye"></i></button>
+        <button class="table-action" title="Delete" style="color:#ff6464;" onclick="showToast('Listing deleted.')"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>`;
+  }).join('')}</tbody>`;
+}
+
+function renderBackendBrands() {
+  document.getElementById('backend-brands').innerHTML = BRANDS.map(b=>`
+    <div class="brand-card" onclick="showToast('Showing ${b.count} ${b.name} vehicles')">
+      <div class="brand-logo">${b.icon}</div>
+      <div class="brand-name">${b.name}</div>
+      <div class="brand-count">${b.count} vehicles</div>
+    </div>`).join('');
+}
+
+function openCarModal(id) {
+  const c = CARS.find(x=>x.id===id);
+  if(!c) return;
+  const sc = c.status==='available'?'status-available':c.status==='sold'?'status-sold':'status-reserved';
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-header">
+      <div class="modal-title">${c.brand} ${c.name}</div>
+      <button class="modal-close" onclick="document.getElementById('car-modal').classList.remove('open')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-car-icon">${c.icon}</div>
+    <div class="spec-grid">
+      <div class="spec-item"><div class="spec-item-label">Year</div><div class="spec-item-val">${c.year}</div></div>
+      <div class="spec-item"><div class="spec-item-label">Colour</div><div class="spec-item-val">${c.color}</div></div>
+      <div class="spec-item"><div class="spec-item-label">Engine</div><div class="spec-item-val">${c.engine}</div></div>
+      <div class="spec-item"><div class="spec-item-label">Power</div><div class="spec-item-val">${c.hp}</div></div>
+      <div class="spec-item"><div class="spec-item-label">Fuel</div><div class="spec-item-val">${c.fuel}</div></div>
+      <div class="spec-item"><div class="spec-item-label">Gearbox</div><div class="spec-item-val">${c.trans}</div></div>
+      <div class="spec-item"><div class="spec-item-label">Mileage</div><div class="spec-item-val">${c.km} km</div></div>
+      <div class="spec-item"><div class="spec-item-label">Status</div><div class="spec-item-val"><span class="status-badge ${sc}">${c.status}</span></div></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+      <div style="font-family:var(--font-mono);font-size:1.3rem;color:var(--green-primary);">${c.price}</div>
+      <span style="font-size:0.82rem;color:var(--muted);">Price negotiable</span>
+    </div>
+    <div style="display:flex;gap:1rem;">
+      <button class="btn-primary" style="flex:1;justify-content:center;" onclick="showToast('Enquiry sent! The dealer will contact you.');document.getElementById('car-modal').classList.remove('open');"><i class="fas fa-phone"></i> Enquire Now</button>
+      <button class="btn-outline" style="flex:1;justify-content:center;" onclick="showToast('Saved to wishlist! ❤️')"><i class="fas fa-heart"></i> Save</button>
+    </div>`;
+  document.getElementById('car-modal').classList.add('open');
+}
+
+function closeModal(e) {
+  if(e.target.id==='car-modal') document.getElementById('car-modal').classList.remove('open');
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el = document.getElementById('page-'+name);
+  if(el) { el.classList.add('active'); window.scrollTo(0,0); }
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const navEl = document.getElementById('nav-'+name);
+  if(navEl) navEl.classList.add('active');
+  const hideNav = ['login-customer','login-owner','backend'];
+  document.getElementById('main-nav').style.display = hideNav.includes(name)?'none':'flex';
+}
+
+let currentBackendTab = 'inventory';
+function backendTab(name) {
+  document.querySelectorAll('#backend-content > div').forEach(d=>d.style.display='none');
+  document.getElementById('tab-'+name).style.display='block';
+  document.querySelectorAll('.sidebar-item').forEach(s=>s.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  currentBackendTab = name;
+  if(name==='brands') renderBackendBrands();
+}
+
+// Init
+renderHomeCars();
+renderBrowseCars();
+renderBrowseFilters();
+renderBackendTable();
+</script>
+</body>
+</html>
